@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StorySoul AI Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>StorySoul</b><small>AI ANIMATION STUDIO</small></div></div>
+    <div class="top-actions"><span class="status"><i></i> Project saved locally</span><button id="saveBtn" class="button secondary">Save project</button></div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav active">▦ <span>Studio</span></button>
+      <button class="nav" data-scroll="characters">♙ <span>Characters</span></button>
+      <button class="nav" data-scroll="story">✎ <span>Story & scenes</span></button>
+      <button class="nav" data-scroll="motion-capture">⌁ <span>Motion capture</span></button>
+      <button class="nav" data-scroll="motion-preview">♧ <span>Motion preview</span></button>
+      <button class="nav" data-scroll="character-rig">♙ <span>Character rig</span></button>
+      <button class="nav" data-scroll="body-layers">▧ <span>Body layers</span></button>
+      <button class="nav" data-scroll="deformation">↻ <span>2D deformation</span></button>
+      <button class="nav" data-scroll="ik-control">⌖ <span>Joint control · Phase 12</span></button>
+      <button class="nav" data-scroll="rig-binding">⛓ <span>Rig binding · Phase 13</span></button>
+      <button class="nav" data-scroll="character-animation">▶ <span>Character animation · Phase 14</span></button>
+      <button class="nav" data-scroll="export">⇧ <span>Export</span></button>
+      <div class="side-note"><b>Phase 11</b><p>Build and preview simple 2D layer articulation.</p></div>
+    </aside>
+
+    <section class="content">
+      <div class="page-heading"><div><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1>Story Animation Studio</h1><p class="muted">Turn your characters and story into an animated film.</p></div><div class="project-name"><label for="projectName">PROJECT NAME</label><input id="projectName" value="My first story"></div></div>
+
+      <section class="preview-panel">
+        <div class="panel-head"><div><h2>Preview</h2><p class="muted">Your scene preview will appear here</p></div><span class="badge">LIVE WORKSPACE</span></div>
+        <div class="preview-screen" id="previewScreen"><div class="preview-placeholder"><div class="play">▶</div><h3>Your story starts here</h3><p>Upload character images and create your first scene.</p></div></div>
+        <div class="preview-controls"><span id="sceneAction">Select a scene to inspect its animation plan.</span><span class="badge" id="motionBadge">NO MOTION SET</span></div>
+        <div class="preview-footer"><span id="previewInfo">No scene selected</span><div class="preview-actions"><select id="aspect"><option value="9:16">Portrait · 9:16 Shorts</option><option value="16:9">Landscape · 16:9 YouTube</option></select><button id="generateBtn" class="button primary">Generate AI clip</button><button id="filmBtn" class="button secondary">Generate full film</button></div></div><p id="generationStatus" class="muted tiny">Generate one selected scene or queue all scenes into a single film. Requires local GPU model setup.</p>
+      </section>
+
+      <div class="columns">
+        <section class="panel" id="characters">
+          <div class="panel-head"><div><h2>Character library</h2><p class="muted">Upload and save your story characters</p></div><label class="button primary upload-label">＋ Add images<input id="imageInput" type="file" accept="image/*" multiple hidden></label></div>
+          <div id="characterGrid" class="character-grid"><div class="empty">No characters yet. Add one or more images to begin.</div></div>
+        </section>
+
+        <section class="panel" id="story">
+          <div class="panel-head"><div><h2>Your story</h2><p class="muted">Write the story you want to animate</p></div></div>
+          <textarea id="storyText" rows="7" placeholder="Example: Ravi walks through a forest. He meets Maya. They talk, then hear a loud sound and run away..."></textarea>
+          <div class="row wrap"><button id="planBtn" class="button primary">✦ Create scene draft from story</button><button id="sceneBtn" class="button secondary">＋ Add scene manually</button></div><p class="muted tiny" id="plannerNote">Scene draft uses simple sentence splitting and is not AI story understanding yet.</p>
+          <div class="scene-title"><h3>Scenes</h3><span id="sceneCount" class="badge">0 scenes</span></div>
+          <div id="sceneList" class="scene-list"><div class="empty">Your scenes will appear here. Add a scene to start.</div></div>
+          <div class="timeline-wrap"><div class="scene-title"><h3>Scene timeline</h3><span class="muted tiny">Estimated sequence</span></div><div id="timeline" class="timeline"><div class="empty">Timeline appears when scenes are added.</div></div></div>
+          <div class="motion-editor"><div class="scene-title"><h3>Character action track</h3><span class="badge">MOTION PLAN</span></div><p class="muted tiny">Add timed action cues for the selected scene. These are animation instructions, not rendered character movement yet.</p><div class="motion-form"><label>Character<select id="beatCharacter"></select></label><label>Action<select id="beatMotion"></select></label><label>At second<input id="beatTime" type="number" min="0" max="30" step="0.5" value="0"></label><button id="addBeatBtn" class="button primary">＋ Add cue</button></div><div id="actionBeatList" class="action-beat-list"><div class="empty">Select a scene to build its action track.</div></div><button id="exportPlanBtn" class="button secondary">Export motion plan JSON</button></div>
+        </section>
+      </div>
+
+      <section class="panel pose-panel" id="character-rig">
+        <div class="panel-head"><div><h2>2D Character Rig Setup · Phase 8</h2><p class="muted">Choose a character, then drag the joint markers onto its body. Save a reusable 2D rig map.</p></div><span class="badge">MANUAL RIG EDITOR</span></div>
+        <div class="pose-upload-row"><label class="tiny muted">Character <select id="rigCharacterSelect" class="rig-select"></select></label><button id="segmentCharacterBtn" class="button primary">Extract character foreground</button><button id="resetRigBtn" class="button secondary">Reset joint positions</button><button id="saveRigBtn" class="button primary">Save character rig</button><button id="exportRigBtn" class="button secondary">Export rig JSON</button></div>
+        <div class="rig-preview"><canvas id="characterRigCanvas" width="900" height="650" aria-label="Character image with draggable 2D rig joints"></canvas></div>
+        <p id="rigStatus" class="muted tiny">Upload a character image first. Extract foreground, then drag joint markers into place.</p><p class="muted tiny warning-note">Foreground extraction separates the whole person/object from the background using local OpenCV GrabCut. It does not split arms, legs, head, or torso into independently movable layers.</p>
+        <p class="muted tiny warning-note">This phase creates a manually placed 2D skeleton map only. It does not yet cut the image into movable body parts, deform the character, or render motion onto it. Use a single full-body character image facing the camera for best joint placement.</p>
+      </section>
+
+      <section class="panel pose-panel" id="body-layers">
+        <div class="panel-head"><div><h2>Body Parts Layer Cutter · Phase 10</h2><p class="muted">Draw around each body part to create separate transparent PNG layers for later rigging.</p></div><span class="badge">MANUAL MASK EDITOR</span></div>
+        <div class="pose-upload-row">
+          <label class="tiny muted">Character <select id="layerCharacterSelect" class="rig-select"></select></label>
+          <label class="tiny muted">Part <select id="bodyPartSelect" class="rig-select"><option>Head</option><option>Torso</option><option>Left upper arm</option><option>Left forearm</option><option>Left hand</option><option>Right upper arm</option><option>Right forearm</option><option>Right hand</option><option>Left thigh</option><option>Left lower leg</option><option>Left foot</option><option>Right thigh</option><option>Right lower leg</option><option>Right foot</option><option>Other</option></select></label>
+          <button id="undoLayerPointBtn" class="button secondary">Undo point</button><button id="clearLayerPointsBtn" class="button secondary">Clear outline</button><button id="saveBodyLayerBtn" class="button primary">Create PNG layer</button>
+        </div>
+        <div class="rig-preview"><canvas id="bodyLayerCanvas" width="900" height="650" aria-label="Draw a polygon around a body part"></canvas></div>
+        <p id="bodyLayerStatus" class="muted tiny">Select a character, choose a body part, then tap/click around its outline. Close the polygon by tapping near the first point or press Create PNG layer.</p>
+        <div id="bodyLayerList" class="pose-summary empty">No body-part layers created.</div>
+        <p class="muted tiny warning-note">This is user-guided polygon cutting, not automatic AI body-part recognition. Draw carefully; overlapping parts may need manual cleanup. Layers are transparent PNGs at the original image size and are saved in this browser project.</p>
+      </section>
+
+      <section class="panel pose-panel" id="deformation">
+        <div class="panel-head"><div><h2>2D Layer Deformation Preview · Phase 11</h2><p class="muted">Rotate saved transparent body-part layers around their pivots and preview a simple articulated pose.</p></div><span class="badge">LOCAL 2D COMPOSITOR</span></div>
+        <div class="pose-upload-row">
+          <label class="tiny muted">Character <select id="deformCharacterSelect" class="rig-select"></select></label>
+          <button id="resetDeformBtn" class="button secondary">Reset pose</button>
+          <button id="playDeformBtn" class="button primary">▶ Preview movement</button>
+          <button id="exportDeformBtn" class="button secondary">Export PNG frame</button>
+        </div>
+        <div class="rig-preview"><canvas id="deformCanvas" width="900" height="650" aria-label="2D character layer deformation preview"></canvas></div>
+        <div id="deformControls" class="pose-summary empty">Create body-part PNG layers in Phase 10, then select the character here.</div>
+        <p id="deformStatus" class="muted tiny">Each layer is rotated as a rigid cutout around its estimated pivot. This is a basic 2D articulation preview, not mesh warping or automatic AI motion transfer.</p>
+        <p class="muted tiny warning-note">For clean movement, create separate layers with minimal overlap and include clean background/underlap behind joints. This prototype cannot reconstruct hidden pixels, bend a limb smoothly, or automatically follow the Phase 6 motion capture.</p>
+      </section>
+
+      <section class="panel pose-panel" id="rig-binding">
+        <div class="panel-head"><div><h2>Character Rig Binding · Phase 13</h2><p class="muted">Connect manually cut PNG layers to saved skeleton joints and preview each part rotating around its assigned pivot.</p></div><span class="badge">2D RIG BINDING</span></div>
+        <div class="pose-upload-row">
+          <label class="tiny muted">Character <select id="bindingCharacter" class="rig-select"></select></label>
+          <button id="bindingSave" class="button primary">Save bindings</button>
+          <button id="bindingExport" class="button secondary">Export binding JSON</button>
+          <button id="bindingReset" class="button secondary">Reset angles</button>
+        </div>
+        <div class="rig-preview"><canvas id="bindingCanvas" width="900" height="650" aria-label="Bound character layers preview"></canvas></div>
+        <div id="bindingControls" class="pose-summary empty">Create PNG body-part layers in Phase 10, then select the character.</div>
+        <p id="bindingStatus" class="muted tiny">Each layer is a rigid transparent cutout. Assign a pivot joint and adjust rotation to preview a bound pose.</p>
+        <p class="muted tiny warning-note">This phase binds manually created layers to manually placed joints. It does not auto-detect body parts, fill hidden pixels, bend meshes, or create AI motion. For good results, layer PNGs should be aligned to the original character image dimensions.</p>
+      </section>
+
+      <section class="panel pose-panel" id="character-animation">
+        <div class="panel-head"><div><h2>Character Animation Engine · Phase 14</h2><p class="muted">Play simple procedural movement on your manually cut and bound 2D PNG layers.</p></div><span class="badge">2D KEYFRAME / CYCLE PREVIEW</span></div>
+        <div class="pose-upload-row">
+          <label class="tiny muted">Character <select id="animCharacter" class="rig-select"></select></label>
+          <label class="tiny muted">Animation <select id="animPreset" class="rig-select"><option value="idle">Idle / breathing</option><option value="walk">Walk cycle</option><option value="run">Run cycle</option><option value="wave">Wave</option><option value="jump">Jump</option><option value="dance">Dance</option></select></label>
+          <label class="tiny muted">Duration <select id="animDuration" class="rig-select"><option value="2">2 sec</option><option value="4" selected>4 sec</option><option value="6">6 sec</option><option value="8">8 sec</option></select></label>
+          <button id="animPlay" class="button primary">▶ Play</button><button id="animPause" class="button secondary">Ⅱ Pause</button><button id="animReset" class="button secondary">Reset</button><button id="animSave" class="button primary">Save animation setup</button><button id="animExport" class="button secondary">Export animation JSON</button>
+        </div>
+        <div class="rig-preview"><canvas id="animCanvas" width="900" height="650" aria-label="Procedural 2D character animation preview"></canvas></div>
+        <div class="pose-scrubber"><input id="animScrubber" type="range" min="0" max="1000" value="0"><span id="animTimeLabel" class="muted tiny">0.00 / 4.00 sec</span></div>
+        <div class="motion-editor phase15-editor"><div class="scene-title"><h3>Advanced movement · Phase 15</h3><span class="badge">EDITABLE KEYFRAMES</span></div>
+          <p class="muted tiny">Pause at a time, adjust each rigid layer angle, then add a keyframe. Angles interpolate between saved keyframes.</p>
+          <div id="animLayerControls" class="action-beat-list"><div class="empty">Select a character with body-part layers.</div></div>
+          <div class="pose-upload-row"><button id="animAddKeyframe" class="button primary">＋ Add keyframe at current time</button><button id="animClearKeyframes" class="button secondary">Clear keyframes</button><button id="animExportKeyframes" class="button secondary">Export keyframes JSON</button></div>
+          <div id="animKeyframeList" class="action-beat-list"><div class="empty">No custom keyframes yet.</div></div>
+        </div>
+        <div class="motion-editor phase15-editor" id="facial-animation">
+          <div class="scene-title"><h3>Facial Animation Engine · Phase 16</h3><span class="badge">2D EXPRESSION OVERLAY</span></div>
+          <p class="muted tiny">Set a face anchor on the preview, choose an expression, and adjust the simple overlay controls. This draws editable facial marks over the preview; it does not alter the original face pixels.</p>
+          <div class="pose-upload-row">
+            <label class="tiny muted">Expression <select id="facePreset" class="rig-select"><option value="neutral">Neutral</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="angry">Angry</option><option value="surprised">Surprised</option><option value="laugh">Laugh</option><option value="cry">Cry</option></select></label>
+            <label class="tiny muted">Face X <input id="faceX" type="range" min="0" max="100" value="50"></label>
+            <label class="tiny muted">Face Y <input id="faceY" type="range" min="0" max="100" value="22"></label>
+            <label class="tiny muted">Eye openness <input id="faceEyes" type="range" min="0" max="100" value="70"></label>
+            <label class="tiny muted">Mouth openness <input id="faceMouth" type="range" min="0" max="100" value="10"></label>
+            <label class="tiny muted">Smile <input id="faceSmile" type="range" min="-100" max="100" value="0"></label>
+            <label class="tiny muted">Brow tilt <input id="faceBrow" type="range" min="-45" max="45" value="0"></label>
+          </div>
+          <div class="pose-upload-row"><button id="faceApply" class="button primary">Apply expression</button><button id="faceSave" class="button secondary">Save face setup</button><button id="faceExport" class="button secondary">Export face JSON</button></div>
+          <p id="faceStatus" class="muted tiny">Choose a character, then position the face overlay over its head in the preview.</p>
+          <p class="muted tiny warning-note">This is a procedural 2D overlay preview, not AI facial reenactment, lip-sync, eye tracking, or realistic face deformation. For best alignment, adjust Face X/Y manually.</p>
+        </div>
+        <div class="motion-editor phase15-editor" id="lip-sync-engine">
+          <div class="scene-title"><h3>Speech Recognition & Timed Visemes · Phase 19</h3><span class="badge">TEXT-TO-VISEME 2D</span></div>
+          <p class="muted tiny">Transcribe speech locally with a self-hosted Whisper model. Word-level timestamps drive estimated mouth-shape cues; no hosted speech API is used.</p>
+          <div class="pose-upload-row">
+            <label class="button secondary upload-label">Choose speech audio<input id="speechAudioInput" type="file" accept="audio/*" hidden></label>
+            <span id="speechAudioName" class="muted tiny">No audio selected</span>
+            <button id="speechAnalyze" class="button secondary" disabled>Analyze audio energy</button><button id="speechTranscribe" class="button primary" disabled>Transcribe locally</button>
+          </div>
+          <audio id="speechAudio" controls preload="metadata" style="width:100%;margin:10px 0"></audio>
+          <label class="field-label" for="speechTranscript">Speech transcript (English or Telugu)</label>
+          <textarea id="speechTranscript" rows="3" placeholder="Type the exact words spoken in the audio…" style="width:100%;margin:6px 0;padding:10px;border-radius:8px"></textarea>
+          <div class="pose-upload-row"><button id="speechBuildVisemes" class="button secondary" disabled>Build transcript visemes</button><span class="muted tiny">Word timestamps from local ASR; viseme timing within each word is estimated.</span></div>
+          <div class="pose-upload-row">
+            <button id="speechPlayPreview" class="button primary" disabled>▶ Play synced preview</button>
+            <button id="speechStopPreview" class="button secondary">Stop</button>
+            <button id="speechExport" class="button secondary" disabled>Export lip-sync JSON</button>
+          </div>
+          <p id="speechStatus" class="muted tiny">Local ASR needs model files in backend/models/faster-whisper-small. Word timestamps are not phoneme timestamps.</p>
+          <div class="pose-scrubber"><input id="speechScrubber" type="range" min="0" max="1000" value="0"><span id="speechTime" class="muted tiny">0.00 sec</span></div>
+        </div>
+        <p id="animStatus" class="muted tiny">Choose a character with Phase 10 PNG layers and Phase 13 joint bindings. Select a motion and press Play.</p>
+        <p class="muted tiny warning-note">This preview animates rigid PNG cutouts around manually assigned pivots using procedural angle curves. It is not smooth mesh/skin deformation, does not reconstruct hidden pixels, and does not yet produce an MP4 or automatically apply Phase 6 motion-capture data.</p>
+      </section>
+
+      <section class="panel pose-panel" id="motion-capture">
+        <div class="panel-head"><div><h2>Motion capture · Phase 6</h2><p class="muted">Upload a reference video. The local engine extracts body-pose landmarks for a future character motion-transfer stage.</p></div><span class="badge">POSE DATA</span></div>
+        <div class="pose-upload-row">
+          <label class="button secondary upload-label">Choose reference video<input id="motionVideoInput" type="file" accept="video/*" hidden></label>
+          <span id="motionVideoName" class="muted tiny">No reference video selected</span>
+          <button id="analyzeMotionBtn" class="button primary" disabled>Analyze body movement</button>
+        </div>
+        <p class="muted tiny">Use a clear video with one visible person and their full body in frame. Processing runs on your own backend; no third-party video website is used.</p>
+        <div id="poseStatus" class="muted tiny">Pose analysis needs the optional MediaPipe and OpenCV packages installed on the backend computer.</div>
+        <div id="poseSummary" class="pose-summary empty">No motion data yet.</div>
+        <button id="downloadPoseBtn" class="button secondary" hidden>Download pose motion JSON</button>
+        <p class="muted tiny warning-note">Important: this phase extracts motion landmarks only. It does not yet transfer the movement onto your uploaded character image or create an animated character video.</p>
+      </section>
+
+      <section class="panel pose-panel" id="motion-preview">
+        <div class="panel-head"><div><h2>2D Motion Preview · Phase 7</h2><p class="muted">Load the Phase 6 pose JSON and preview the detected body movement frame by frame.</p></div><span class="badge">SKELETON RETARGET PREVIEW</span></div>
+        <div class="pose-upload-row">
+          <label class="button secondary upload-label">Load pose JSON<input id="poseJsonInput" type="file" accept="application/json,.json" hidden></label>
+          <span id="poseJsonName" class="muted tiny">No pose JSON loaded</span>
+          <button id="playPoseBtn" class="button primary" disabled>▶ Play preview</button>
+        </div>
+        <div class="rig-preview"><canvas id="poseCanvas" width="960" height="540" aria-label="2D body skeleton motion preview"></canvas></div>
+        <div class="pose-scrubber"><input id="poseScrubber" type="range" min="0" max="0" value="0" disabled><span id="poseFrameLabel" class="muted tiny">Frame 0 / 0</span><label class="tiny muted">Speed <select id="poseSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+        <p id="retargetStatus" class="muted tiny">Load a pose JSON exported from Phase 6 to see a 2D skeleton preview.</p>
+        <p class="muted tiny warning-note">Important: this is a working skeleton motion preview, not yet a character-image animation. Your uploaded character image is not deformed or animated in this phase; that requires automatic body segmentation, a 2D rig, and a tested image-warping engine.</p>
+      </section>
+
+      <section class="panel pose-panel" id="ik-control">
+        <div class="panel-head"><div><h2>Inverse Kinematics · Phase 12</h2><p class="muted">Drag the hand or foot target. The two-segment limb solver calculates elbow/knee placement locally.</p></div><span class="badge">2-BONE IK</span></div>
+        <div class="pose-upload-row">
+          <label class="tiny muted">Limb <select id="ikLimbSelect" class="rig-select"><option value="arm">Arm · shoulder to hand</option><option value="leg">Leg · hip to foot</option></select></label>
+          <button id="ikResetBtn" class="button secondary">Reset target</button>
+          <button id="ikExportBtn" class="button primary">Export IK pose JSON</button>
+        </div>
+        <div class="rig-preview"><canvas id="ikCanvas" width="900" height="600" aria-label="Interactive inverse kinematics limb control canvas"></canvas></div>
+        <p id="ikStatus" class="muted tiny">Drag the green end-effector target to reposition the hand or foot. Joint positions are solved using a two-bone inverse-kinematics calculation.</p>
+        <p class="muted tiny warning-note">This is a functional 2D IK rig demonstrator. It controls a simple stick-limb skeleton; it does not yet deform your uploaded character image or automatically bind the PNG layers from Phase 10/11.</p>
+      </section>
+      <section class="panel export-panel" id="export">
+        <div><h2>Video export</h2><p class="muted">Full-film generation is available when the local AI model and FFmpeg are installed.</p></div>
+        <button class="button disabled" disabled>Export MP4 · Coming in a later phase</button>
+      </section>
+      <footer>StorySoul AI Studio · Self-hosted animation workspace</footer>
+    </section>
+  </main>
+  <script src="../src/app.js"></script>
+</body>
+</html>
